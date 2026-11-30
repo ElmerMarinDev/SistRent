@@ -39,9 +39,10 @@ namespace SistRent.Infrastructure.Repositories
             return await _dbcontext.Property.FirstOrDefaultAsync(u => u.IdProperty == id);
         }
 
-        public Task<IEnumerable<Property>> GetByParameterAsync(string parameter)
+        public async Task<IEnumerable<Property>> GetByParameterAsync(string parameter)
         {
-            throw new NotImplementedException();
+            return await _dbcontext.Property.
+                Where(p => p.Name.Contains(parameter) || p.Description.Contains(parameter)).ToListAsync();
         }
     }
 }

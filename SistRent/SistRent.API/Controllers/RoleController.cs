@@ -32,23 +32,23 @@ namespace SistRent.API.Controllers
         [Authorize(Roles = "Administrador")]
         public async Task<IActionResult> GetAll()
         {
-            var users = await _roleService.GeTAsync();
-            return Ok(users);
+            var roles = await _roleService.GeTAsync();
+            return Ok(roles);
         }
 
         [HttpGet("{id:int}")]
         public async Task<IActionResult> Get(int id)
         {
-            var users = await _roleService.GetByIdAsync(id);
+            var roles = await _roleService.GetByIdAsync(id);
 
-            if (users is null)
+            if (roles is null)
             {
                 return NotFound(new
                 {
                     message = "Role no encontrado"
                 });
             }
-            return Ok(users);
+            return Ok(roles);
         }
 
         [HttpPut]

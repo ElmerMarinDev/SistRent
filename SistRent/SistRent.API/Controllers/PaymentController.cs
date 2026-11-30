@@ -3,6 +3,7 @@ using Microsoft.AspNetCore.Http;
 using Microsoft.AspNetCore.Mvc;
 using SistRent.Application.DTOs;
 using SistRent.Application.Services;
+using SistRent.Domain.Entities;
 
 namespace SistRent.API.Controllers
 {
@@ -31,16 +32,16 @@ namespace SistRent.API.Controllers
         [HttpGet("{id:int}")]
         public async Task<IActionResult> Get(int id)
         {
-            var users = await _paymentService.GetByIdAsync(id);
+            var payment = await _paymentService.GetByIdAsync(id);
 
-            if (users is null)
+            if (payment is null)
             {
                 return NotFound(new
                 {
                     message = "Payment no encontrado"
                 });
             }
-            return Ok(users);
+            return Ok(payment);
         }
 
         [HttpPut]

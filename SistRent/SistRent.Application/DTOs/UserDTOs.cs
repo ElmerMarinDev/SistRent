@@ -25,7 +25,7 @@ namespace SistRent.Application.DTOs
         string Email,
         string Role,
         bool MustChangePassword
-);
+    );
 
 
     public record LoginUserDto(
@@ -37,7 +37,7 @@ namespace SistRent.Application.DTOs
         int UserId,
         string CurrentPassword,
         string NewPassword
-);
+    );
     public record UserCreateDto(
         int IdRole,
         string FullName,

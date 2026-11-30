@@ -31,16 +31,16 @@ namespace SistRent.API.Controllers
         [HttpGet("{id:int}")]
         public async Task<IActionResult> Get(int id)
         {
-            var users = await _paymentMethodService.GetByIdAsync(id);
+            var paymentMethod = await _paymentMethodService.GetByIdAsync(id);
 
-            if (users is null)
+            if (paymentMethod is null)
             {
                 return NotFound(new
                 {
                     message = "PaymentMethod no encontrado"
                 });
             }
-            return Ok(users);
+            return Ok(paymentMethod);
         }
 
         [HttpPut]

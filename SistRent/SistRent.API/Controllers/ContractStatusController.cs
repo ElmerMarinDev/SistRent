@@ -30,16 +30,16 @@ namespace SistRent.API.Controllers
         [HttpGet("{id:int}")]
         public async Task<IActionResult> Get(int id)
         {
-            var contract = await _contractStatusService.GetByIdAsync(id);
+            var contractStatus = await _contractStatusService.GetByIdAsync(id);
 
-            if (contract is null)
+            if (contractStatus is null)
             {
                 return NotFound(new
                 {
                     message = "ContractStatus no encontrado"
                 });
             }
-            return Ok(contract);
+            return Ok(contractStatus);
         }
 
         [HttpPut]

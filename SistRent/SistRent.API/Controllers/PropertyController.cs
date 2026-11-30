@@ -31,16 +31,16 @@ namespace SistRent.API.Controllers
         [HttpGet("{id:int}")]
         public async Task<IActionResult> Get(int id)
         {
-            var users = await _propertyService.GetByIdAsync(id);
+            var property = await _propertyService.GetByIdAsync(id);
 
-            if (users is null)
+            if (property is null)
             {
                 return NotFound(new
                 {
                     message = "Property no encontrado"
                 });
             }
-            return Ok(users);
+            return Ok(property);
         }
 
         [HttpPut]

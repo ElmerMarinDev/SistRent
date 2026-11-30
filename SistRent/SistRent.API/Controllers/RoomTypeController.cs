@@ -23,7 +23,7 @@ namespace SistRent.API.Controllers
             await _RoomTypeService.AddAsync(request);
             return Ok(new
             {
-                msg = "Room Created"
+                msg = "RoomType Created"
             });
         }
 
@@ -31,23 +31,23 @@ namespace SistRent.API.Controllers
         [Route("GetAll")]
         public async Task<IActionResult> GetAll()
         {
-            var rooms = await _RoomTypeService.GeTAsync();
-            return Ok(rooms);
+            var roomType = await _RoomTypeService.GeTAsync();
+            return Ok(roomType);
         }
 
         [HttpGet("{id:int}")]
         public async Task<IActionResult> Get(int id)
         {
-            var rooms = await _RoomTypeService.GetByIdAsync(id);
+            var roomType = await _RoomTypeService.GetByIdAsync(id);
 
-            if (rooms is null)
+            if (roomType is null)
             {
                 return NotFound(new
                 {
-                    message = "Room no encontrado"
+                    message = "RoomType no encontrado"
                 });
             }
-            return Ok(rooms);
+            return Ok(roomType);
         }
 
         [HttpPut]
@@ -55,7 +55,7 @@ namespace SistRent.API.Controllers
         public async Task<IActionResult> Update([FromBody] RoomTypeUpdateDto request)
         {
             await _RoomTypeService.UpdateAsync(request);
-            return Ok(new { msg = "Room updated" });
+            return Ok(new { msg = "RoomType updated" });
         }
 
         [HttpDelete("{id:int}")]

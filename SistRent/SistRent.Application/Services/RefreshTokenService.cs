@@ -70,12 +70,9 @@ namespace SistRent.Application.Services
 
             var now = DateTimeOffset.UtcNow;
 
-            if (storedToken is null ||
-                storedToken.RevokedAt is not null ||
-                storedToken.ExpiresAt <= now)
+            if (storedToken is null ||storedToken.RevokedAt is not null ||storedToken.ExpiresAt <= now)
             {
-                throw new UnauthorizedAccessException(
-                    "El refresh token no es válido o ha expirado.");
+                throw new UnauthorizedAccessException("El refresh token no es válido o ha expirado.");
             }
 
             var user = await _userRepository.GetByIdAsync(

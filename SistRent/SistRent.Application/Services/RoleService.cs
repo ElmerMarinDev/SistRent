@@ -47,7 +47,7 @@ namespace SistRent.Application.Services
         public async Task AddAsync(RoleCreateDto rol)
         {
 
-            if (string.IsNullOrEmpty(rol.Name)) throw new ValidationException("Full Name id is requeried");
+            if (string.IsNullOrEmpty(rol.Name)) throw new ValidationException("Name is requeried");
             if (string.IsNullOrEmpty(rol.Description)) throw new ValidationException("Email id is requeried");
 
             var newRol = new Role

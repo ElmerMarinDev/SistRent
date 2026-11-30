@@ -31,8 +31,8 @@ namespace SistRent.Application.Services
         {
 
             if (string.IsNullOrEmpty(property.Name)) throw new ValidationException("Full Name id is requeried");
-            if (string.IsNullOrEmpty(property.Address)) throw new ValidationException("Email id is requeried");
-            if (string.IsNullOrEmpty(property.Description)) throw new ValidationException("Email id is requeried");
+            if (string.IsNullOrEmpty(property.Address)) throw new ValidationException("Address id is requeried");
+            if (string.IsNullOrEmpty(property.Description)) throw new ValidationException("Descripcion id is requeried");
 
             var newProperty = new Property
             {

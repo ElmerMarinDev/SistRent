@@ -40,9 +40,10 @@ namespace SistRent.Infrastructure.Repositories
             return await _dbcontext.RoomType.FirstOrDefaultAsync(u => u.IdRoomType == id);
         }
 
-        public Task<IEnumerable<RoomType>> GetByParameterAsync(string parameter)
+        public async Task<IEnumerable<RoomType>> GetByParameterAsync(string parameter)
         {
-            throw new NotImplementedException();
+            return await _dbcontext.RoomType.Where(p => p.Name.Contains(parameter) 
+            || p.Description.Contains(parameter)).ToListAsync();
         }
     }
 }

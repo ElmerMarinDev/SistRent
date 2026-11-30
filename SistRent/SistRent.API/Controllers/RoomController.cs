@@ -24,7 +24,7 @@ namespace SistRent.API.Controllers
             await _roomService.AddAsync(request);
             return Ok(new
             {
-                msg = "User Created"
+                msg = "Room Created"
             });
         }
 
@@ -32,16 +32,16 @@ namespace SistRent.API.Controllers
         [HttpGet("{id:int}")]
         public async Task<IActionResult> Get(int id)
         {
-            var users = await _roomService.GetByIdAsync(id);
+            var rooms = await _roomService.GetByIdAsync(id);
 
-            if (users is null)
+            if (rooms is null)
             {
                 return NotFound(new
                 {
-                    message = "Usuario no encontrado"
+                    message = "Room no encontrado"
                 });
             }
-            return Ok(users);
+            return Ok(rooms);
         }
 
         [HttpPut]
@@ -49,7 +49,7 @@ namespace SistRent.API.Controllers
         public async Task<IActionResult> Update([FromBody] RoomUpdateDto request)
         {
             await _roomService.UpdateAsync(request);
-            return Ok(new { msg = "user updated" });
+            return Ok(new { msg = "Room updated" });
         }
 
         [HttpDelete("{id:int}")]
