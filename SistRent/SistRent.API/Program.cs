@@ -32,6 +32,17 @@ builder.Services.Configure<FileStorageOptions>(options=>
     options.BaseUrl = builder.Environment.WebRootPath;
 });
 
+builder.Services.AddCors(options =>
+{
+    options.AddPolicy("NewPolitica", app =>
+    {
+        app.AllowAnyOrigin().
+        AllowAnyHeader().
+        AllowAnyMethod();
+
+    });
+});
+
 var app = builder.Build();
 
 // Configure the HTTP request pipeline.
@@ -43,6 +54,9 @@ if (app.Environment.IsDevelopment())
 }
 
 app.UseHttpsRedirection();
+
+
+app.UseCors("NewPolitica");
 
 app.UseAuthorization();
 
