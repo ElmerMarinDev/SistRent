@@ -2,6 +2,7 @@
 using System.Collections.Generic;
 using System.ComponentModel.DataAnnotations;
 using System.Text;
+using Microsoft.AspNetCore.Http;
 
 namespace SistRent.Application.DTOs
 {
@@ -14,7 +15,7 @@ namespace SistRent.Application.DTOs
         string Dni,
         bool Status,
         bool MustChangePassword,
-        string? ImageSource,
+        string? ImageUrl,
         DateTimeOffset CreatedAt
     );
 
@@ -27,7 +28,7 @@ namespace SistRent.Application.DTOs
         string Phone,
         string Password,
         bool Status,
-        string? ImageSource
+        IFormFile ImageFile
     );
 
     public record UserUpdateDto(
@@ -39,8 +40,7 @@ namespace SistRent.Application.DTOs
         string Phone,
         string? ImageSource,
         bool MustChangePassword,
-        Stream? ImageStream,
-        string? ImageFileName
+        IFormFile ImageFile
     );
 
     public record ResetPasswordDto(

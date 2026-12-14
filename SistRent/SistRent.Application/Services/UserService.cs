@@ -15,7 +15,7 @@ namespace SistRent.Application.Services
     {
         private readonly IPasswordHasher<User> _passwordHasher;
 
-        public async Task<IEnumerable<UserResponseDto>> GeTAsync()
+        public async Task<IEnumerable<UserResponseDto>> GetAsync()
         {
             var users = await _repo.GetAsync();
 

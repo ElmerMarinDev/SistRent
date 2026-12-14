@@ -35,7 +35,7 @@ namespace SistRent.API.Controllers
         [Authorize(Roles = "Administrador")]
         public async Task<IActionResult> GetAll()
         {
-            var users=await _userService.GeTAsync();
+            var users=await _userService.GetAsync();
             return Ok(users);
         }
 
