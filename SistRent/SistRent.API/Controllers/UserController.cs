@@ -22,7 +22,7 @@ namespace SistRent.API.Controllers
 
         [HttpPost]
         [Route("Create")]
-        public async Task<IActionResult> Create([FromBody]UserCreateDto request) 
+        public async Task<IActionResult> Create([FromForm]UserCreateDto request) 
         {
             await _userService.AddAsync(request);
             return Ok(new
